@@ -438,7 +438,7 @@ module.exports = function registerLibraryUpdateQueueWorkerGroup(context) {
     const afterBlock = repository.snapshot();
     assert.strictEqual(afterBlock.cycle.status, "waiting");
     assert.strictEqual(afterBlock.cycle.blockedReason, "challenge_page");
-    assert.strictEqual(afterBlock.cycle.blockedUntil, 100 + 30 * 60_000);
+    assert.strictEqual(afterBlock.cycle.blockedUntil, 100 + 5 * 60_000);
     assert.strictEqual(afterBlock.cycle.dailyAttempted, 0);
     assert.strictEqual(afterBlock.cycle.failed, 0);
     assert.deepStrictEqual(

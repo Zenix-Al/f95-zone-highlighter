@@ -1,5 +1,5 @@
 import { LIBRARY_MIN_UPDATE_SPACING_MS } from "../constants.js";
-import { SITE_BLOCK_PAUSE_MS, SITE_BLOCK_REASONS } from "./autoUpdatePolicy.js";
+import { getChallengePauseMs, SITE_BLOCK_PAUSE_MS, SITE_BLOCK_REASONS } from "./autoUpdatePolicy.js";
 import { createUpdateErrorLog, UPDATE_ERROR_LOG_KEY } from "./updateErrorLog.js";
 
 export const HYBRID_BUDGET_KEY = "hybrid-request-budget-v1";
@@ -7,7 +7,8 @@ export const HYBRID_LOCK_NAME = "f95ue:library:hybrid-requests:v1";
 const HOUR_MS = 3_600_000;
 const API_LIMIT = 80;
 const FIELDS = new Set(["key", "version", "hour", "used", "lastClockAt", "nextAttemptAt",
-  "apiBlockedUntil", "apiBlockedReason", "siteBlockedUntil", "siteBlockedReason"]);
+  "apiBlockedUntil", "apiBlockedReason", "siteBlockedUntil", "siteBlockedReason",
+  "apiChallengeStreak", "siteChallengeStreak"]);
 const integer = (value) => Number.isSafeInteger(value) && value >= 0;
 
 export function createHybridBudgetRepository(api) {
@@ -27,6 +28,8 @@ function restore(value, currentTime) {
     siteBlockedUntil: 0, siteBlockedReason: "",
   };
   if (!value || Object.keys(value).some((key) => !FIELDS.has(key))
+    || ["apiChallengeStreak", "siteChallengeStreak"].some((key) =>
+      Object.hasOwn(value, key) && (!integer(value[key]) || value[key] > 3))
     || value.version !== 1 || !integer(value.hour) || !integer(value.used)
     || value.used > API_LIMIT || !integer(value.lastClockAt) || !integer(value.nextAttemptAt)
     || !integer(value.apiBlockedUntil) || !integer(value.siteBlockedUntil)
@@ -152,14 +155,21 @@ export function createHybridRequestBudget({
       catch { result = { ok: false, reason: signal?.aborted ? "cancelled" : "network_error" }; }
       state = restore(state, now());
       state.nextAttemptAt = Math.max(state.nextAttemptAt, now() + Math.ceil(spacing));
+      const prefix = source === "api" ? "api" : "site";
+      const streakKey = `${prefix}ChallengeStreak`;
+      if (result?.ok) delete state[streakKey];
       if (SITE_BLOCK_REASONS.has(result?.reason)) {
-        const prefix = source === "api" ? "api" : "site";
+        let pauseMs = SITE_BLOCK_PAUSE_MS;
+        if (result.reason === "challenge_page") {
+          state[streakKey] = Math.min(3, (state[streakKey] || 0) + 1);
+          pauseMs = getChallengePauseMs(state[streakKey]);
+        }
         const retryAfter = String(result.retryAfter ?? "").trim();
         let retryAt = /^\d+$/.test(retryAfter)
           ? Math.min(Number.MAX_SAFE_INTEGER, now() + Number(retryAfter) * 1000)
           : Date.parse(retryAfter);
         if (!Number.isSafeInteger(retryAt) || retryAt < now()) retryAt = 0;
-        state[`${prefix}BlockedUntil`] = Math.max(state[`${prefix}BlockedUntil`], now() + SITE_BLOCK_PAUSE_MS,
+        state[`${prefix}BlockedUntil`] = Math.max(state[`${prefix}BlockedUntil`], now() + pauseMs,
           source === "api" ? retryAt : 0);
         state[`${prefix}BlockedReason`] = result.reason;
       }

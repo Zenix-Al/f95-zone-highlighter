@@ -80,6 +80,7 @@ export function normalizeAutoUpdateCycle(value = {}, options = {}) {
     checksPerDay: integer(value.checksPerDay, 100, 1, MAX_COUNT),
     nextRunAt: integer(value.nextRunAt),
     blockedUntil: integer(value.blockedUntil),
+    challengeStreak: integer(value.challengeStreak, 0, 0, 3),
     blockedReason: text(value.blockedReason, 40),
   };
 }

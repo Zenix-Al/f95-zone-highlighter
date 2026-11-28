@@ -8,6 +8,7 @@ import {
   getNextLocalDayAt,
   isTerminalQueueFailure,
   SITE_BLOCK_PAUSE_MS,
+  getChallengePauseMs,
   SITE_BLOCK_REASONS,
 } from "./autoUpdatePolicy.js";
 
@@ -327,13 +328,18 @@ export function createAutoUpdateQueueWorker({
           },
         );
         if (!released?.ok) return { ...released, cycle };
-        const blockedUntil = now() + SITE_BLOCK_PAUSE_MS;
+        const challengeStreak = check.reason === "challenge_page"
+          ? Math.min(3, (cycle.challengeStreak || 0) + 1)
+          : cycle.challengeStreak;
+        const blockedUntil = now() + (check.reason === "challenge_page"
+          ? getChallengePauseMs(challengeStreak) : SITE_BLOCK_PAUSE_MS);
         const blocked = await updateCycle({
           status: "waiting",
           currentThreadId: "",
           dailyAttempted: Math.max(0, cycle.dailyAttempted - (consumesAllowance ? 1 : 0)),
           blockedUntil,
           blockedReason: check.reason,
+          challengeStreak,
           nextRunAt: blockedUntil,
         }, { allowDailyRefund: consumesAllowance });
         return blocked?.ok
@@ -397,6 +403,7 @@ export function createAutoUpdateQueueWorker({
         });
         if (!settled?.ok) return { ...settled, cycle };
         await updateCycle({
+          challengeStreak: 0,
           attempted: cycle.attempted + 1,
           completed: cycle.completed + 1,
           current: cycle.current + Number(committed.current || 0),

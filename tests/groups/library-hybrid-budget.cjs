@@ -29,6 +29,21 @@ module.exports = ({ assert, loadModule, runTest, esbuild, ROOT }) => {
   }
   const success = async () => ({ ok: true });
 
+  runTest("LIBRARY-HYBRID-CHALLENGE escalates across instances and resets after success", async () => {
+    for (const [source, field] of [["api", "apiBlockedUntil"], ["html", "siteBlockedUntil"]]) {
+      const h = harness();
+      const challenge = async () => ({ ok: false, reason: "challenge_page" });
+      for (const minutes of [5, 15, 30, 30]) {
+        const result = await h.make().attempt(source, challenge);
+        assert.strictEqual(result.value[field], h.now() + minutes * 60_000);
+        h.setTime(result.value[field]);
+      }
+      await h.make().attempt(source, success);
+      const result = await h.make().attempt(source, challenge);
+      assert.strictEqual(result.value[field], h.now() + 5 * 60_000);
+    }
+  });
+
   runTest("LIBRARY-UPDATE-ERRORS-01 serializes a bounded shared ring without touching the request budget", async () => {
     const h = harness();
     let log = null;
@@ -135,7 +150,7 @@ module.exports = ({ assert, loadModule, runTest, esbuild, ROOT }) => {
     assert.strictEqual(h.value().used, 1);
     const challenged = harness();
     await challenged.make().attempt("api", async () => ({ ok: false, reason: "challenge_page", retryAfter: "nonsense" }));
-    assert.strictEqual(challenged.value().apiBlockedUntil, challenged.now() + 1800000);
+    assert.strictEqual(challenged.value().apiBlockedUntil, challenged.now() + 300000);
   });
 
   runTest("LIBRARY-HYBRID-07 timezone display and repeated DST hours cannot refill an absolute hour", async () => {

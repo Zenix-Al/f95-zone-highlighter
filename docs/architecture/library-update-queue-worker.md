@@ -37,7 +37,8 @@ safer than marking work complete before its canonical record commit succeeds.
 - `challenge_page` and `rate_limited` block the whole site, so they stop the
   run. The claimed row goes back with its previous status, attempt count, and
   daily-allowance day, the daily check is refunded, and the cycle records
-  `blockedUntil` (30 minutes later) and `blockedReason` and becomes `waiting`.
+  `blockedUntil` (5, 15, then 30 minutes for challenges; 30 minutes for rate limits)
+  and `blockedReason` and becomes `waiting`.
   Runs before `blockedUntil` return `site_blocked` without a request. Manual
   checks stop their batch at the first such response and report
   `blockedReason`. The auto-update dialog shows `PAUSED: F95 BROWSER CHECK`
