@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "identifier": "79d2feb2939a8fa6fd35160f464f83e05221582ea5919c6ba517a14f8454b15d",
+  "identifier": "c26521ff4c20965160d6fd9ae60ae63fbb4fa5fbc34deb8fef7519f39d8dd513",
   "catalog": [
     {
       "id": "example-addon",
@@ -97,7 +97,7 @@
       "id": "library-addon",
       "name": "F95UE Library Add-on",
       "description": "Quick-add threads to a personal library and manage entries with a dedicated add-on UI.",
-      "version": "1.5.1",
+      "version": "1.5.2",
       "pageScopes": [
         "f95zone"
       ],

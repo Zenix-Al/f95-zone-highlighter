@@ -17,9 +17,11 @@ currently displaying a challenge or that the site blocked every thread.
 
 On either reason, the automatic worker restores the claimed row's previous
 status, attempts and allowance-day marker, refunds its newly consumed daily slot,
-and sets a 30-minute site cooldown. Previously completed rows and Library facts
+and sets a site cooldown: 5, 15, then 30 minutes for repeated challenges, or
+30 minutes for rate limits. Previously completed rows and Library facts
 remain intact. Polls before expiry make no thread request. Retry now clears the
-cooldown and tries again; another matching response starts another 30 minutes.
+cooldown and tries again; another challenge advances the backoff. A successful
+response resets the challenge streak.
 Fetching cannot solve an interactive challenge on the user's behalf.
 
 ## Conditions and transitions

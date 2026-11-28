@@ -108,14 +108,16 @@ AbortSignal and automatic queue ownership predicate. Ownership is rechecked
 after pacing, after reservation and before releasing a callback result. A lost
 owner must never commit that response.
 
-API `rate_limited`/`challenge_page` suppresses only API for 30 minutes, extended
+API `rate_limited` suppresses only API for 30 minutes. API `challenge_page` uses
+5, 15, then at most 30 minutes until a successful API response resets the streak.
+Either deadline is extended
 to a later valid `Retry-After` deadline (integer seconds or HTTP date). Invalid
 or past headers do not shorten the minimum; extremely large numeric values
 saturate safely instead of allowing an early retry. Subsequent callers skip API
 until that deadline, but one paced HTML fallback is allowed. Other API failures
 remain eligible for the ordinary bounded HTML fallback.
 
-HTML `rate_limited`/`challenge_page` sets a 30-minute global deadline and blocks
+HTML uses the same policy with a separate challenge streak and a global deadline that blocks
 both sources. The gate also reads/mirrors an active existing queue site block.
 Hour rollover, reload, restart and setting changes do not erase either deadline.
 The existing explicit Retry now action clears only the global HTML/site block,

@@ -19,6 +19,7 @@ export const MAX_DURABLE_RETRY_ATTEMPTS = 3;
 // instead of failing items one by one.
 export const SITE_BLOCK_REASONS = new Set(["challenge_page", "rate_limited"]);
 export const SITE_BLOCK_PAUSE_MS = 30 * 60_000;
+export const getChallengePauseMs = (streak) => [5, 15, 30][Math.min(2, streak - 1)] * 60_000;
 
 export function getDurableRetryDelay(attempts) {
   const count = Math.max(1, Number(attempts) || 1);

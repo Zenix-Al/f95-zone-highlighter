@@ -125,7 +125,7 @@
         "id": "library-addon",
         "name": "F95UE Library Add-on",
         "description": "Quick-add threads to a personal library and manage entries with a dedicated add-on UI.",
-        "version": "1.5.1",
+        "version": "1.5.2",
         "author": "X Death",
         "entry": "addons/library-addon/src/main.js",
         "outfile": "addons/library-addon/dist/library-addon.user.js",
@@ -284,7 +284,7 @@
     ]
   },
   "trustedCatalog": {
-    "source": "src/generated/trusted-addon-catalog.79d2feb2939a8fa6.json",
+    "source": "src/generated/trusted-addon-catalog.c26521ff4c209651.json",
     "projection": [
       {
         "id": "example-addon",
@@ -335,7 +335,7 @@
         "id": "library-addon",
         "name": "F95UE Library Add-on",
         "description": "Quick-add threads to a personal library and manage entries with a dedicated add-on UI.",
-        "version": "1.5.1",
+        "version": "1.5.2",
         "pageScopes": [
           "f95zone"
         ],
@@ -2331,9 +2331,9 @@
       "id": "library-addon",
       "source": {
         "fileCount": 116,
-        "authoredBytes": 499039,
-        "physicalLines": 14385,
-        "nonblankLines": 13056,
+        "authoredBytes": 500055,
+        "physicalLines": 14404,
+        "nonblankLines": 13075,
         "files": [
           {
             "path": "addons/library-addon/src/api/bridge.js",
@@ -2565,15 +2565,15 @@
           },
           {
             "path": "addons/library-addon/src/library/autoUpdatePolicy.js",
-            "bytes": 2726,
-            "physicalLines": 64,
-            "nonblankLines": 52
+            "bytes": 2820,
+            "physicalLines": 65,
+            "nonblankLines": 53
           },
           {
             "path": "addons/library-addon/src/library/autoUpdateQueueRepository.js",
-            "bytes": 20499,
-            "physicalLines": 570,
-            "nonblankLines": 530
+            "bytes": 20561,
+            "physicalLines": 571,
+            "nonblankLines": 531
           },
           {
             "path": "addons/library-addon/src/library/autoUpdateQueueSnapshot.js",
@@ -2583,9 +2583,9 @@
           },
           {
             "path": "addons/library-addon/src/library/autoUpdateQueueWorker.js",
-            "bytes": 16427,
-            "physicalLines": 415,
-            "nonblankLines": 392
+            "bytes": 16753,
+            "physicalLines": 422,
+            "nonblankLines": 399
           },
           {
             "path": "addons/library-addon/src/library/autoUpdateRepository.js",
@@ -2613,9 +2613,9 @@
           },
           {
             "path": "addons/library-addon/src/library/hybridRequestBudget.js",
-            "bytes": 8388,
-            "physicalLines": 186,
-            "nonblankLines": 172
+            "bytes": 8918,
+            "physicalLines": 196,
+            "nonblankLines": 182
           },
           {
             "path": "addons/library-addon/src/library/importWorkflow.js",
@@ -2715,7 +2715,7 @@
           },
           {
             "path": "addons/library-addon/src/library/updateSource.js",
-            "bytes": 2930,
+            "bytes": 2934,
             "physicalLines": 66,
             "nonblankLines": 52
           },
@@ -3036,8 +3036,8 @@
       "builds": {
         "regular": {
           "mode": "regular",
-          "bytes": 512545,
-          "gzipBytes": 108983,
+          "bytes": 513500,
+          "gzipBytes": 109224,
           "contributors": [
             {
               "path": "addons/library-addon/src/library/service.js",
@@ -3049,11 +3049,11 @@
             },
             {
               "path": "addons/library-addon/src/library/autoUpdateQueueRepository.js",
-              "bytes": 20786
+              "bytes": 20850
             },
             {
               "path": "addons/library-addon/src/library/autoUpdateQueueWorker.js",
-              "bytes": 16486
+              "bytes": 16765
             },
             {
               "path": "addons/library-addon/src/library/autoUpdateScheduler.js",
@@ -3108,12 +3108,12 @@
               "bytes": 8971
             },
             {
-              "path": "addons/library-addon/src/ui/manager/managerApp.js",
-              "bytes": 8748
+              "path": "addons/library-addon/src/library/hybridRequestBudget.js",
+              "bytes": 8901
             },
             {
-              "path": "addons/library-addon/src/library/hybridRequestBudget.js",
-              "bytes": 8377
+              "path": "addons/library-addon/src/ui/manager/managerApp.js",
+              "bytes": 8748
             },
             {
               "path": "addons/library-addon/src/ui/autoUpdate/autoUpdateController.js",
@@ -3123,8 +3123,8 @@
         },
         "release": {
           "mode": "release",
-          "bytes": 464449,
-          "gzipBytes": 95667,
+          "bytes": 465215,
+          "gzipBytes": 95867,
           "contributors": [
             {
               "path": "addons/library-addon/src/library/service.js",
@@ -3136,7 +3136,7 @@
             },
             {
               "path": "addons/library-addon/src/library/autoUpdateQueueRepository.js",
-              "bytes": 15312
+              "bytes": 15365
             },
             {
               "path": "addons/library-addon/src/ui/components/manager/tableRenderer.js",
@@ -3148,7 +3148,7 @@
             },
             {
               "path": "addons/library-addon/src/library/autoUpdateQueueWorker.js",
-              "bytes": 11164
+              "bytes": 11380
             },
             {
               "path": "addons/library-addon/src/library/autoUpdateScheduler.js",
@@ -3191,6 +3191,10 @@
               "bytes": 6504
             },
             {
+              "path": "addons/library-addon/src/library/hybridRequestBudget.js",
+              "bytes": 6472
+            },
+            {
               "path": "addons/shared/runtimeLifecycle.js",
               "bytes": 6471
             },
@@ -3201,10 +3205,6 @@
             {
               "path": "addons/library-addon/src/app/createLibraryAddonApp.js",
               "bytes": 6360
-            },
-            {
-              "path": "addons/library-addon/src/library/importWorkflow.js",
-              "bytes": 6308
             }
           ]
         }

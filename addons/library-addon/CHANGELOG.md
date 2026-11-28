@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.5.2 - Search and browser-check cooldowns
+
+- Exclude `for` from Latest API search terms.
+- Back off for 5, 15, then 30 minutes on repeated Cloudflare challenges. A successful response resets that source's backoff; rate-limit handling is unchanged.
+
 ## v1.5.1 - Update check and search fixes
 
 - Scale the daily-check ceiling with Library size and show the maximum beside Checks per day, without resetting consumed checks or raising the saved allowance automatically.
