@@ -805,7 +805,7 @@
         "pollingAndTimers": [
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 46,
+            "line": 96,
             "text": "const timer = setTimeout(cancel, 20000);"
           },
           {
@@ -947,57 +947,57 @@
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 5,
+            "line": 8,
             "text": "export function getQuickResolveUrl(value, base = location.href) {"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 7,
+            "line": 10,
             "text": "const origin = new URL(base);"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 8,
+            "line": 11,
             "text": "const url = new URL(value, base);"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 10,
+            "line": 13,
             "text": "[\"f95zone.to\", \"www.f95zone.to\"].includes(origin.hostname) &&"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 15,
+            "line": 18,
             "text": "/^\\/dl\\/\\d+\\/?$/.test(url.pathname)"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 36,
-            "text": "{ baseUrl = location.href, fetchFn = fetch, signal, wait = sleep } = {},"
-          },
-          {
-            "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 73,
+            "line": 43,
             "text": "const action = new URL(form.getAttribute(\"action\") || source.href, source.href);"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 79,
+            "line": 49,
             "text": "!/^\\/dl\\/\\d+\\/?$/.test(action.pathname) ||"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 80,
+            "line": 50,
             "text": "action.pathname.replace(/\\/$/, \"\") !== source.pathname.replace(/\\/$/, \"\")"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 108,
-            "text": "body: new URLSearchParams(data),"
+            "line": 81,
+            "text": "return { action, body: new URLSearchParams(data), delay, waitSeconds };"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 117,
+            "line": 86,
+            "text": "{ baseUrl = location.href, fetchFn = fetch, signal, wait = sleep } = {},"
+          },
+          {
+            "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+            "line": 156,
             "text": "destination = new URL(raw || \"\");"
           },
           {
@@ -1439,43 +1439,63 @@
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 27,
+            "line": 30,
             "text": "doc.querySelector("
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 68,
+            "line": 38,
             "text": "const page = doc.querySelector('[data-xf-init~=\"f95dl-page\"]');"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 69,
+            "line": 39,
             "text": "const button = page?.querySelector(\".js-f95dlContinue\");"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 70,
+            "line": 40,
             "text": "const form = button?.form || page?.querySelector(\"form.f95dl-box\");"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 84,
+            "line": 54,
             "text": "const code = page.querySelector(\".js-f95dlCode\");"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 93,
+            "line": 63,
             "text": "const csrf = form.querySelector('input[name=\"_xfToken\"]');"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 97,
+            "line": 67,
             "text": "const hadCheck = form.querySelector('input[name=\"had_check\"]');"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 114,
-            "text": "const raw = result.querySelector('[data-xf-init~=\"f95dl-go\"]')?.getAttribute(\"data-url\");"
+            "line": 127,
+            "text": "doc.querySelector('[data-xf-init~=\"f95dl-go\"]')?.getAttribute(\"data-url\");"
+          },
+          {
+            "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+            "line": 129,
+            "text": "Array.from(doc.querySelectorAll(\".blockMessage--warning, .blockMessage--error\")).some("
+          },
+          {
+            "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+            "line": 139,
+            "text": "const returnedPage = result.querySelector('[data-xf-init~=\"f95dl-page\"]');"
+          },
+          {
+            "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+            "line": 144,
+            "text": "returnedPage.querySelector(\"form.f95dl-box\") &&"
+          },
+          {
+            "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+            "line": 145,
+            "text": "!result.querySelector(\".blockMessage--warning, .blockMessage--error\");"
           },
           {
             "path": "addons/masked-direct-addon/src/hosts/downloadgg.js",
@@ -1577,7 +1597,7 @@
           {
             "path": "addons/masked-direct-addon/src/app/createMaskedDirectApp.js",
             "line": 33,
-            "text": "openTab: (url) => GM.openInTab(url, { active: true, insert: true }),"
+            "text": "openTab: (url) => GM.openInTab(url, { active: false, insert: true }),"
           },
           {
             "path": "addons/masked-direct-addon/src/app/createMaskedDirectApp.js",
@@ -1733,33 +1753,53 @@
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 43,
+            "line": 93,
             "text": "const timeout = new AbortController();"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 44,
+            "line": 94,
             "text": "const cancel = () => timeout.abort();"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 45,
+            "line": 95,
             "text": "signal?.addEventListener(\"abort\", cancel, { once: true });"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 46,
+            "line": 96,
             "text": "const timer = setTimeout(cancel, 20000);"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 63,
+            "line": 113,
             "text": "clearTimeout(timer);"
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "line": 64,
+            "line": 114,
             "text": "signal?.removeEventListener(\"abort\", cancel);"
+          },
+          {
+            "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+            "line": 147,
+            "text": "const retry = prepareContinue(result, source);"
+          },
+          {
+            "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+            "line": 148,
+            "text": "await wait(Math.max(initial.delay, retry.delay), signal);"
+          },
+          {
+            "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+            "line": 149,
+            "text": "result = await submit(retry);"
+          },
+          {
+            "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+            "line": 152,
+            "text": "throw new Error(\"F95 still asked you to wait after the retry. Use the original link.\");"
           },
           {
             "path": "addons/masked-direct-addon/src/hosts/shared/cloudflareChallenge.js",
@@ -8757,57 +8797,57 @@
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 5,
+          "line": 8,
           "text": "export function getQuickResolveUrl(value, base = location.href) {"
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 7,
+          "line": 10,
           "text": "const origin = new URL(base);"
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 8,
+          "line": 11,
           "text": "const url = new URL(value, base);"
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 10,
+          "line": 13,
           "text": "[\"f95zone.to\", \"www.f95zone.to\"].includes(origin.hostname) &&"
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 15,
+          "line": 18,
           "text": "/^\\/dl\\/\\d+\\/?$/.test(url.pathname)"
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 36,
-          "text": "{ baseUrl = location.href, fetchFn = fetch, signal, wait = sleep } = {},"
-        },
-        {
-          "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 73,
+          "line": 43,
           "text": "const action = new URL(form.getAttribute(\"action\") || source.href, source.href);"
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 79,
+          "line": 49,
           "text": "!/^\\/dl\\/\\d+\\/?$/.test(action.pathname) ||"
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 80,
+          "line": 50,
           "text": "action.pathname.replace(/\\/$/, \"\") !== source.pathname.replace(/\\/$/, \"\")"
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 108,
-          "text": "body: new URLSearchParams(data),"
+          "line": 81,
+          "text": "return { action, body: new URLSearchParams(data), delay, waitSeconds };"
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 117,
+          "line": 86,
+          "text": "{ baseUrl = location.href, fetchFn = fetch, signal, wait = sleep } = {},"
+        },
+        {
+          "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+          "line": 156,
           "text": "destination = new URL(raw || \"\");"
         },
         {
@@ -9757,7 +9797,7 @@
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 46,
+          "line": 96,
           "text": "const timer = setTimeout(cancel, 20000);"
         },
         {
@@ -11904,28 +11944,48 @@
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 43,
+          "line": 93,
           "text": "const timeout = new AbortController();"
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 44,
+          "line": 94,
           "text": "const cancel = () => timeout.abort();"
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 45,
+          "line": 95,
           "text": "signal?.addEventListener(\"abort\", cancel, { once: true });"
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 46,
+          "line": 96,
           "text": "const timer = setTimeout(cancel, 20000);"
         },
         {
           "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-          "line": 64,
+          "line": 114,
           "text": "signal?.removeEventListener(\"abort\", cancel);"
+        },
+        {
+          "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+          "line": 147,
+          "text": "const retry = prepareContinue(result, source);"
+        },
+        {
+          "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+          "line": 148,
+          "text": "await wait(Math.max(initial.delay, retry.delay), signal);"
+        },
+        {
+          "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+          "line": 149,
+          "text": "result = await submit(retry);"
+        },
+        {
+          "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+          "line": 152,
+          "text": "throw new Error(\"F95 still asked you to wait after the retry. Use the original link.\");"
         },
         {
           "path": "addons/masked-direct-addon/src/hosts/shared/cloudflareChallenge.js",

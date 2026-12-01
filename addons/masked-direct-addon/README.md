@@ -25,14 +25,16 @@ and [rework ledger](../../docs/architecture/masked-direct-standalone-rework-ledg
   add-on settings to turn it off/on. Saved preferences are mirrored locally;
   execution works without core. Approve `GM.openInTab` when installing/updating.
   A red Resolve button appears beside visible native `/dl/<id>/` links. Click it
-  to GET the form, wait 2.2 seconds, POST its prepared fields once, read the native
-  `data-url`, and open the host in a new tab without rendering the intermediate
+  to GET the form, POST its prepared fields immediately, read the native
+  `data-url`, and open the host in a background tab without rendering the intermediate
   response page. The original thread stays open. Normal link clicks retain the existing behavior.
   After success, the red button becomes a green **Resolved** link containing the
   processed URL; use it again without repeating the GET/POST flow.
   Verification, blocked requests, malformed forms and unknown responses stop the
-  attempt; use the original link manually. There is one in-flight Resolve per tab,
-  no queue, no automatic retry, no CAPTCHA solving and no origin tracking. Failed
+  attempt; use the original link manually. If F95 asks you to try Continue again
+  or returns the waiting form without an error, Resolve waits for the site's delay
+  and submits the returned form once.
+  There is one in-flight Resolve per tab, with no queue, CAPTCHA solving or origin tracking. Failed
   Resolve controls stay disabled until refreshed; the original link remains usable.
   Lazy links are discovered on pointer/focus; leaving the page aborts pending work.
 - On numeric `/dl/<id>/` intermediate pages, automation clicks the native Continue

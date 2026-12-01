@@ -26,7 +26,7 @@ export function createQuickResolveController({
     const button = documentRef.createElement("button");
     button.type = "button";
     button.textContent = "Resolve";
-    button.title = "Resolve with one GET and POST, without opening the F95 download page";
+    button.title = "Resolve without opening the F95 download page";
     button.className = "button button--small f95ue-quick-resolve";
     Object.assign(button.style, {
       backgroundColor: "#a94442",

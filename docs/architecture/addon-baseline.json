@@ -54,7 +54,7 @@
         "id": "masked-direct-addon",
         "name": "F95UE Masked + Direct Download Add-on",
         "description": "Standalone download automation for supported hosts with F95UE settings integration.",
-        "version": "1.5.2",
+        "version": "1.5.3",
         "author": "X Death",
         "entry": "addons/masked-direct-addon/src/main.js",
         "outfile": "addons/masked-direct-addon/dist/masked-direct-addon.user.js",
@@ -284,7 +284,7 @@
     ]
   },
   "trustedCatalog": {
-    "source": "src/generated/trusted-addon-catalog.c26521ff4c209651.json",
+    "source": "src/generated/trusted-addon-catalog.8cd48cca7359ac1b.json",
     "projection": [
       {
         "id": "example-addon",
@@ -350,7 +350,7 @@
         "id": "masked-direct-addon",
         "name": "F95UE Masked + Direct Download Add-on",
         "description": "Standalone download automation for supported hosts with F95UE settings integration.",
-        "version": "1.5.2",
+        "version": "1.5.3",
         "pageScopes": [
           "f95zone"
         ],
@@ -3214,9 +3214,9 @@
       "id": "masked-direct-addon",
       "source": {
         "fileCount": 48,
-        "authoredBytes": 131431,
-        "physicalLines": 3950,
-        "nonblankLines": 3684,
+        "authoredBytes": 133035,
+        "physicalLines": 3989,
+        "nonblankLines": 3720,
         "files": [
           {
             "path": "addons/masked-direct-addon/src/app/context.js",
@@ -3238,7 +3238,7 @@
           },
           {
             "path": "addons/masked-direct-addon/src/app/contexts/quickResolveController.js",
-            "bytes": 5321,
+            "bytes": 5298,
             "physicalLines": 152,
             "nonblankLines": 150
           },
@@ -3250,7 +3250,7 @@
           },
           {
             "path": "addons/masked-direct-addon/src/app/createMaskedDirectApp.js",
-            "bytes": 5355,
+            "bytes": 5356,
             "physicalLines": 135,
             "nonblankLines": 131
           },
@@ -3298,9 +3298,9 @@
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "bytes": 4957,
-            "physicalLines": 130,
-            "nonblankLines": 125
+            "bytes": 6583,
+            "physicalLines": 169,
+            "nonblankLines": 161
           },
           {
             "path": "addons/masked-direct-addon/src/hosts/akirabox.js",
@@ -3511,8 +3511,8 @@
       "builds": {
         "regular": {
           "mode": "regular",
-          "bytes": 135688,
-          "gzipBytes": 30561,
+          "bytes": 137269,
+          "gzipBytes": 31009,
           "contributors": [
             {
               "path": "addons/masked-direct-addon/src/app/contexts/downloadPageController.js",
@@ -3521,6 +3521,10 @@
             {
               "path": "addons/masked-direct-addon/src/hosts/shared/automation.js",
               "bytes": 6437
+            },
+            {
+              "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+              "bytes": 6255
             },
             {
               "path": "addons/masked-direct-addon/src/hosts/googleDrive.js",
@@ -3532,7 +3536,7 @@
             },
             {
               "path": "addons/masked-direct-addon/src/app/contexts/quickResolveController.js",
-              "bytes": 5186
+              "bytes": 5163
             },
             {
               "path": "addons/masked-direct-addon/src/ports/standaloneContinuation.js",
@@ -3547,16 +3551,12 @@
               "bytes": 4753
             },
             {
-              "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-              "bytes": 4652
-            },
-            {
               "path": "addons/masked-direct-addon/src/domain/directDownload/feedback.js",
               "bytes": 4136
             },
             {
               "path": "addons/masked-direct-addon/src/app/createMaskedDirectApp.js",
-              "bytes": 4048
+              "bytes": 4049
             },
             {
               "path": "addons/masked-direct-addon/src/app/lifecycle.js",
@@ -3598,12 +3598,16 @@
         },
         "release": {
           "mode": "release",
-          "bytes": 119063,
-          "gzipBytes": 26439,
+          "bytes": 120301,
+          "gzipBytes": 26802,
           "contributors": [
             {
               "path": "addons/masked-direct-addon/src/app/contexts/downloadPageController.js",
               "bytes": 7061
+            },
+            {
+              "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+              "bytes": 5051
             },
             {
               "path": "addons/masked-direct-addon/src/hosts/shared/automation.js",
@@ -3619,11 +3623,7 @@
             },
             {
               "path": "addons/masked-direct-addon/src/app/contexts/quickResolveController.js",
-              "bytes": 3767
-            },
-            {
-              "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-              "bytes": 3728
+              "bytes": 3744
             },
             {
               "path": "addons/masked-direct-addon/src/ports/standaloneContinuation.js",

@@ -2,6 +2,9 @@ import { isHcaptchaActive } from "../app/contexts/continuePageController.js";
 import { isCloudflareChallengePage } from "../hosts/shared/cloudflareChallenge.js";
 import { sleep } from "../shared/utils.js";
 
+const MIN_CONTINUE_DELAY_MS = 2200;
+const CONTINUE_DELAY_MARGIN_MS = 200;
+
 export function getQuickResolveUrl(value, base = location.href) {
   try {
     const origin = new URL(base);
@@ -31,40 +34,7 @@ function requireNoVerification(doc) {
     throw new Error("Verification required. Open the original link and continue manually.");
 }
 
-export async function resolveQuickDownload(
-  value,
-  { baseUrl = location.href, fetchFn = fetch, signal, wait = sleep } = {},
-) {
-  const source = getQuickResolveUrl(value, baseUrl);
-  if (!source) throw new Error("Unsupported download link.");
-  const parse = (html) => new DOMParser().parseFromString(html, "text/html");
-  async function request(url, options = {}) {
-    signal?.throwIfAborted();
-    const timeout = new AbortController();
-    const cancel = () => timeout.abort();
-    signal?.addEventListener("abort", cancel, { once: true });
-    const timer = setTimeout(cancel, 20000);
-    try {
-      const response = await fetchFn(url, {
-        ...options,
-        credentials: "same-origin",
-        redirect: "error",
-        signal: timeout.signal,
-      });
-      const doc = parse(await response.text());
-      signal?.throwIfAborted();
-      requireNoVerification(doc);
-      if (!response.ok)
-        throw new Error(
-          `Download request failed (HTTP ${response.status}). Use the original link.`,
-        );
-      return doc;
-    } finally {
-      clearTimeout(timer);
-      signal?.removeEventListener("abort", cancel);
-    }
-  }
-  const doc = await request(source.href);
+function prepareContinue(doc, source) {
   const page = doc.querySelector('[data-xf-init~="f95dl-page"]');
   const button = page?.querySelector(".js-f95dlContinue");
   const form = button?.form || page?.querySelector("form.f95dl-box");
@@ -101,17 +71,86 @@ export async function resolveQuickDownload(
   if (button?.name && !button.disabled) data.append(button.name, button.value);
   if ([...data.values()].some((item) => typeof item !== "string"))
     throw new Error("Unexpected download form fields.");
-  await wait(2200, signal);
-  signal?.throwIfAborted();
-  const result = await request(action.href, {
-    method: "POST",
-    body: new URLSearchParams(data),
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-      "X-Requested-With": "XMLHttpRequest",
-    },
-  });
-  const raw = result.querySelector('[data-xf-init~="f95dl-go"]')?.getAttribute("data-url");
+  const waitSeconds = Number(page.getAttribute("data-wait") ?? 0);
+  const delay = Math.max(
+    MIN_CONTINUE_DELAY_MS,
+    Math.ceil(waitSeconds * 1000) + CONTINUE_DELAY_MARGIN_MS,
+  );
+  if (!Number.isFinite(delay) || waitSeconds < 0 || delay > 2_147_483_647)
+    throw new Error("Unexpected download wait time. Use the original link.");
+  return { action, body: new URLSearchParams(data), delay, waitSeconds };
+}
+
+export async function resolveQuickDownload(
+  value,
+  { baseUrl = location.href, fetchFn = fetch, signal, wait = sleep } = {},
+) {
+  const source = getQuickResolveUrl(value, baseUrl);
+  if (!source) throw new Error("Unsupported download link.");
+  const parse = (html) => new DOMParser().parseFromString(html, "text/html");
+  async function request(url, options = {}) {
+    signal?.throwIfAborted();
+    const timeout = new AbortController();
+    const cancel = () => timeout.abort();
+    signal?.addEventListener("abort", cancel, { once: true });
+    const timer = setTimeout(cancel, 20000);
+    try {
+      const response = await fetchFn(url, {
+        ...options,
+        credentials: "same-origin",
+        redirect: "error",
+        signal: timeout.signal,
+      });
+      const doc = parse(await response.text());
+      signal?.throwIfAborted();
+      requireNoVerification(doc);
+      if (!response.ok)
+        throw new Error(
+          `Download request failed (HTTP ${response.status}). Use the original link.`,
+        );
+      return doc;
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", cancel);
+    }
+  }
+  const submit = ({ action, body }) =>
+    request(action.href, {
+      method: "POST",
+      body,
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+        "X-Requested-With": "XMLHttpRequest",
+      },
+    });
+  const readDestination = (doc) =>
+    doc.querySelector('[data-xf-init~="f95dl-go"]')?.getAttribute("data-url");
+  const asksToRetry = (doc) =>
+    Array.from(doc.querySelectorAll(".blockMessage--warning, .blockMessage--error")).some(
+      (message) =>
+        /continue came too soon|please wait a moment and click continue again/i.test(
+          message.textContent,
+        ),
+    );
+
+  const initial = prepareContinue(await request(source.href), source);
+  let result = await submit(initial);
+  let raw = readDestination(result);
+  const returnedPage = result.querySelector('[data-xf-init~="f95dl-page"]');
+  const returnedWait = Number(returnedPage?.getAttribute("data-wait"));
+  const returnedWaitingForm =
+    initial.waitSeconds > 0 &&
+    returnedWait > 0 &&
+    returnedPage.querySelector("form.f95dl-box") &&
+    !result.querySelector(".blockMessage--warning, .blockMessage--error");
+  if (!raw && (asksToRetry(result) || returnedWaitingForm)) {
+    const retry = prepareContinue(result, source);
+    await wait(Math.max(initial.delay, retry.delay), signal);
+    result = await submit(retry);
+    raw = readDestination(result);
+    if (!raw && asksToRetry(result))
+      throw new Error("F95 still asked you to wait after the retry. Use the original link.");
+  }
   let destination;
   try {
     destination = new URL(raw || "");

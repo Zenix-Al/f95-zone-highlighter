@@ -132,6 +132,7 @@ module.exports = ({
     await environment(async ({ window }) => {
       const previous = {
         GM: global.GM,
+        fetch: global.fetch,
         setTimeout: global.setTimeout,
         clearTimeout: global.clearTimeout,
         now: Date.now,
@@ -151,6 +152,12 @@ module.exports = ({
       );
       Object.assign(global, definitions);
       const gm = createFakeGM();
+      const opened = [];
+      gm.openInTab = async (url, options) => {
+        opened.push({ url, options });
+        return {};
+      };
+      global.fetch = async (_url, options) => response(options.method === "POST" ? result : form);
       gm.registerMenuCommand = () => assert.fail("no userscript menu toggle");
       global.GM = gm;
       global.setTimeout = clock.setTimeout;
@@ -177,10 +184,14 @@ module.exports = ({
         assert.strictEqual(finished, true);
         await boot;
         assert.strictEqual(document.querySelectorAll(".f95ue-quick-resolve").length, 1);
+        document.querySelector(".f95ue-quick-resolve").click();
+        await flush();
+        assert.deepStrictEqual(opened, [{ url: destination, options: { active: false, insert: true } }]);
         window.dispatchEvent(new window.Event("pagehide"));
         assert.strictEqual(document.querySelector(".f95ue-quick-resolve"), null);
       } finally {
         global.GM = previous.GM;
+        global.fetch = previous.fetch;
         global.setTimeout = previous.setTimeout;
         global.clearTimeout = previous.clearTimeout;
         Date.now = previous.now;
@@ -226,6 +237,10 @@ module.exports = ({
     <form class="f95dl-box" method="post"><input class="js-f95dlCode" name="code"><input name="_xfToken"><input name="had_check">
     <div class="f95dl-go"><button type="submit" name="continue" value="1" class="js-f95dlContinue">Continue</button></div></form></main></body></html>`;
   const result = `<div data-xf-init="f95dl-go" data-url="${destination}"></div>`;
+  const tooEarly = form.replace(
+    "<body>",
+    '<body><div class="blockMessage--warning">Continue came too soon. Wait 5 seconds on this page, then click it again.</div>',
+  );
   const response = (html, status = 200) => ({
     ok: status >= 200 && status < 300,
     status,
@@ -248,24 +263,19 @@ module.exports = ({
   }
 
   runTest(
-    "QUICK-RESOLVE-01 resolves with one GET, conservative delay and one native-form POST",
+    "QUICK-RESOLVE-01 resolves with one GET and one immediate native-form POST",
     async () => {
       await environment(async () => {
         const { resolveQuickDownload } = loadModule(base + "domain/quickResolve.js");
-        const calls = [],
-          waits = [];
+        const calls = [];
         const value = await resolveQuickDownload(source, {
           fetchFn: async (url, options) => {
             calls.push({ url, options });
             return response(calls.length === 1 ? form : result);
           },
-          wait: async (ms) => {
-            assert.strictEqual(calls.length, 1);
-            waits.push(ms);
-          },
+          wait: () => assert.fail("successful first submission should skip the wait"),
         });
         assert.strictEqual(value, destination);
-        assert.deepStrictEqual(waits, [2200]);
         assert.strictEqual(calls.length, 2);
         assert.ok(
           calls.every(
@@ -284,6 +294,67 @@ module.exports = ({
       });
     },
   );
+
+  runTest("QUICK-RESOLVE-01A honors the download page wait for both mirror hosts", async () => {
+    await environment(async () => {
+      const { resolveQuickDownload } = loadModule(base + "domain/quickResolve.js");
+      const tryAgain = form.replace(
+        "<body>",
+        '<body><div class="blockMessage--error">The link couldn\'t be fetched: please wait a moment and click Continue again.</div>',
+      );
+      for (const [target, retryForm] of [
+        [destination, form],
+        [destination, tooEarly],
+        ["https://gofile.io/d/fixture", tryAgain],
+      ]) {
+        let calls = 0;
+        let waited = false;
+        const silent = retryForm === form;
+        const waitingForm = form.replace("<main ", '<main data-wait="5" ');
+        const resolved = await resolveQuickDownload(source, {
+          fetchFn: async (_url, options) => {
+            if (++calls === 1) return response(silent ? waitingForm : form);
+            if (calls === 2) {
+              assert.ok(!waited, "first submission should skip the wait");
+              return response(
+                retryForm
+                  .replace("<main ", '<main data-wait="5" ')
+                  .replace('data-csrf="csrf-token"', 'data-csrf="fresh-token"')
+                  .replace('method="post"', 'method="post" action="/dl/123/?k=fresh"'),
+              );
+            }
+            assert.ok(waited, "site wait must finish before the POST");
+            assert.strictEqual(_url, "https://f95zone.to/dl/123/?k=fresh");
+            assert.strictEqual(options.method, "POST");
+            assert.strictEqual(options.body.get("_xfToken"), "fresh-token");
+            return response(result.replace(destination, target));
+          },
+          wait: async (ms) => {
+            assert.strictEqual(ms, 5200);
+            assert.strictEqual(calls, 2);
+            waited = true;
+          },
+        });
+        assert.strictEqual(resolved, target);
+        assert.strictEqual(calls, 3);
+      }
+    });
+  });
+
+  runTest("QUICK-RESOLVE-01B reports a second too-early response without posting again", async () => {
+    await environment(async () => {
+      const { resolveQuickDownload } = loadModule(base + "domain/quickResolve.js");
+      let calls = 0;
+      await assert.rejects(
+        resolveQuickDownload(source, {
+          fetchFn: async () => response(++calls === 1 ? form : tooEarly),
+          wait: async () => {},
+        }),
+        /still asked you to wait after the retry/,
+      );
+      assert.strictEqual(calls, 3);
+    });
+  });
 
   runTest(
     "QUICK-RESOLVE-02 unsupported links and form destinations never cause a POST",
@@ -413,7 +484,7 @@ module.exports = ({
     },
   );
 
-  runTest("QUICK-RESOLVE-05 cancellation during the allowance prevents POST", async () => {
+  runTest("QUICK-RESOLVE-05 cancellation during the wait prevents the retry POST", async () => {
     await environment(async () => {
       const { resolveQuickDownload } = loadModule(base + "domain/quickResolve.js");
       const controller = new AbortController();
@@ -422,14 +493,13 @@ module.exports = ({
         resolveQuickDownload(source, {
           signal: controller.signal,
           fetchFn: async () => {
-            calls += 1;
-            return response(form);
+            return response(++calls === 1 ? form : tooEarly);
           },
           wait: async () => controller.abort(),
         }),
         { name: "AbortError" },
       );
-      assert.strictEqual(calls, 1);
+      assert.strictEqual(calls, 2);
     });
   });
 

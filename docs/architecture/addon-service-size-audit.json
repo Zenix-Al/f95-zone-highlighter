@@ -12,7 +12,7 @@
     ],
     "generatedMetadata": [
       "src/generated/trusted-addon-aliases.json",
-      "src/generated/trusted-addon-catalog.c26521ff4c209651.json",
+      "src/generated/trusted-addon-catalog.8cd48cca7359ac1b.json",
       "src/generated/trusted-addon-catalog.meta.json",
       "src/services/addons/trusted-catalog.json"
     ],
@@ -30,11 +30,11 @@
     },
     "addons": {
       "count": 7,
-      "authoredBytes": 928626,
-      "regularBytes": 1034448,
-      "releaseBytes": 751698,
-      "regularGzipBytes": 227888,
-      "releaseGzipBytes": 192070
+      "authoredBytes": 930230,
+      "regularBytes": 1036029,
+      "releaseBytes": 752998,
+      "regularGzipBytes": 228334,
+      "releaseGzipBytes": 192457
     },
     "sharedRuntime": {
       "authoredBytes": 18561,
@@ -216,36 +216,36 @@
       {
         "addonId": "masked-direct-addon",
         "authoredBytes": {
-          "current": 131431,
-          "baseline": 131431,
+          "current": 133035,
+          "baseline": 133035,
           "delta": 0
         },
         "regularBytes": {
-          "current": 137146,
-          "baseline": 135688,
+          "current": 138727,
+          "baseline": 137269,
           "delta": 1458
         },
         "releaseBytes": {
-          "current": 98521,
-          "baseline": 119063,
-          "delta": -20542
+          "current": 99821,
+          "baseline": 120301,
+          "delta": -20480
         },
         "regularGzipBytes": {
-          "current": 30791,
-          "baseline": 30561,
-          "delta": 230
+          "current": 31237,
+          "baseline": 31009,
+          "delta": 228
         },
         "releaseGzipBytes": {
-          "current": 26175,
-          "baseline": 26439,
-          "delta": -264
+          "current": 26562,
+          "baseline": 26802,
+          "delta": -240
         },
         "owningFiles": [
           "addons/masked-direct-addon/src/app/contexts/downloadPageController.js",
           "addons/masked-direct-addon/src/hosts/shared/automation.js",
+          "addons/masked-direct-addon/src/domain/quickResolve.js",
           "addons/masked-direct-addon/src/hosts/shared/repeat.js",
-          "addons/masked-direct-addon/src/hosts/googleDrive.js",
-          "addons/masked-direct-addon/src/app/createMaskedDirectApp.js"
+          "addons/masked-direct-addon/src/hosts/googleDrive.js"
         ],
         "behaviorDelta": "No behavior change is made or inferred by this measurement package; accepted behavior is covered by TEST-ADDONS-01."
       },
@@ -8644,9 +8644,9 @@
       },
       "source": {
         "fileCount": 48,
-        "authoredBytes": 131431,
-        "physicalLines": 3950,
-        "nonblankLines": 3684,
+        "authoredBytes": 133035,
+        "physicalLines": 3989,
+        "nonblankLines": 3720,
         "largestFiles": [
           {
             "path": "addons/masked-direct-addon/src/app/contexts/downloadPageController.js",
@@ -8659,6 +8659,12 @@
             "bytes": 6653,
             "physicalLines": 178,
             "nonblankLines": 168
+          },
+          {
+            "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+            "bytes": 6583,
+            "physicalLines": 169,
+            "nonblankLines": 161
           },
           {
             "path": "addons/masked-direct-addon/src/hosts/shared/repeat.js",
@@ -8674,13 +8680,13 @@
           },
           {
             "path": "addons/masked-direct-addon/src/app/createMaskedDirectApp.js",
-            "bytes": 5355,
+            "bytes": 5356,
             "physicalLines": 135,
             "nonblankLines": 131
           },
           {
             "path": "addons/masked-direct-addon/src/app/contexts/quickResolveController.js",
-            "bytes": 5321,
+            "bytes": 5298,
             "physicalLines": 152,
             "nonblankLines": 150
           },
@@ -8689,12 +8695,6 @@
             "bytes": 5068,
             "physicalLines": 187,
             "nonblankLines": 170
-          },
-          {
-            "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "bytes": 4957,
-            "physicalLines": 130,
-            "nonblankLines": 125
           },
           {
             "path": "addons/masked-direct-addon/src/hosts/shared/cloudflareChallenge.js",
@@ -8790,7 +8790,7 @@
           },
           {
             "path": "addons/masked-direct-addon/src/app/contexts/quickResolveController.js",
-            "bytes": 5321,
+            "bytes": 5298,
             "physicalLines": 152,
             "nonblankLines": 150
           },
@@ -8802,7 +8802,7 @@
           },
           {
             "path": "addons/masked-direct-addon/src/app/createMaskedDirectApp.js",
-            "bytes": 5355,
+            "bytes": 5356,
             "physicalLines": 135,
             "nonblankLines": 131
           },
@@ -8850,9 +8850,9 @@
           },
           {
             "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-            "bytes": 4957,
-            "physicalLines": 130,
-            "nonblankLines": 125
+            "bytes": 6583,
+            "physicalLines": 169,
+            "nonblankLines": 161
           },
           {
             "path": "addons/masked-direct-addon/src/hosts/akirabox.js",
@@ -9062,8 +9062,8 @@
       },
       "builds": {
         "regular": {
-          "bytes": 137146,
-          "gzipBytes": 30791,
+          "bytes": 138727,
+          "gzipBytes": 31237,
           "headerBytes": 2859,
           "contributors": [
             {
@@ -9075,6 +9075,10 @@
               "bytes": 6437
             },
             {
+              "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+              "bytes": 6255
+            },
+            {
               "path": "addons/masked-direct-addon/src/hosts/googleDrive.js",
               "bytes": 5615
             },
@@ -9084,7 +9088,7 @@
             },
             {
               "path": "addons/masked-direct-addon/src/app/contexts/quickResolveController.js",
-              "bytes": 5186
+              "bytes": 5163
             },
             {
               "path": "addons/masked-direct-addon/src/ports/standaloneContinuation.js",
@@ -9099,16 +9103,12 @@
               "bytes": 4753
             },
             {
-              "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-              "bytes": 4652
-            },
-            {
               "path": "addons/masked-direct-addon/src/domain/directDownload/feedback.js",
               "bytes": 4136
             },
             {
               "path": "addons/masked-direct-addon/src/app/createMaskedDirectApp.js",
-              "bytes": 4048
+              "bytes": 4049
             },
             {
               "path": "addons/masked-direct-addon/src/app/lifecycle.js",
@@ -9183,13 +9183,17 @@
           }
         },
         "release": {
-          "bytes": 98521,
-          "gzipBytes": 26175,
+          "bytes": 99821,
+          "gzipBytes": 26562,
           "headerBytes": 2859,
           "contributors": [
             {
               "path": "addons/masked-direct-addon/src/app/contexts/downloadPageController.js",
               "bytes": 7061
+            },
+            {
+              "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
+              "bytes": 5051
             },
             {
               "path": "addons/masked-direct-addon/src/hosts/shared/automation.js",
@@ -9205,11 +9209,7 @@
             },
             {
               "path": "addons/masked-direct-addon/src/app/contexts/quickResolveController.js",
-              "bytes": 3767
-            },
-            {
-              "path": "addons/masked-direct-addon/src/domain/quickResolve.js",
-              "bytes": 3728
+              "bytes": 3744
             },
             {
               "path": "addons/masked-direct-addon/src/ports/standaloneContinuation.js",
@@ -9301,7 +9301,7 @@
         }
       },
       "manifest": {
-        "version": "1.5.2",
+        "version": "1.5.3",
         "pageScopes": [
           "f95zone"
         ],
@@ -9366,36 +9366,36 @@
       "thirdPartyOrVendored": [],
       "baseline": {
         "authoredBytes": {
-          "current": 131431,
-          "baseline": 131431,
+          "current": 133035,
+          "baseline": 133035,
           "delta": 0
         },
         "regularBytes": {
-          "current": 137146,
-          "baseline": 135688,
+          "current": 138727,
+          "baseline": 137269,
           "delta": 1458
         },
         "releaseBytes": {
-          "current": 98521,
-          "baseline": 119063,
-          "delta": -20542
+          "current": 99821,
+          "baseline": 120301,
+          "delta": -20480
         },
         "regularGzipBytes": {
-          "current": 30791,
-          "baseline": 30561,
-          "delta": 230
+          "current": 31237,
+          "baseline": 31009,
+          "delta": 228
         },
         "releaseGzipBytes": {
-          "current": 26175,
-          "baseline": 26439,
-          "delta": -264
+          "current": 26562,
+          "baseline": 26802,
+          "delta": -240
         },
         "owningFiles": [
           "addons/masked-direct-addon/src/app/contexts/downloadPageController.js",
           "addons/masked-direct-addon/src/hosts/shared/automation.js",
+          "addons/masked-direct-addon/src/domain/quickResolve.js",
           "addons/masked-direct-addon/src/hosts/shared/repeat.js",
-          "addons/masked-direct-addon/src/hosts/googleDrive.js",
-          "addons/masked-direct-addon/src/app/createMaskedDirectApp.js"
+          "addons/masked-direct-addon/src/hosts/googleDrive.js"
         ],
         "behaviorDelta": "No behavior change is made or inferred by this measurement package; accepted behavior is covered by TEST-ADDONS-01."
       }

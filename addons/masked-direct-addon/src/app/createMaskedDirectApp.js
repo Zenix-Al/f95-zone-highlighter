@@ -30,7 +30,7 @@ const state = { enabled: true, blockedByCore: false };
 const quickResolver = createQuickResolveController({
   getAutomationSettings: () => automationSettingsRepository.read(),
   isAllowed: () => state.enabled && !state.blockedByCore,
-  openTab: (url) => GM.openInTab(url, { active: true, insert: true }),
+  openTab: (url) => GM.openInTab(url, { active: false, insert: true }),
 });
 const feedback = createHostFeedback({
   GMApi: GM,

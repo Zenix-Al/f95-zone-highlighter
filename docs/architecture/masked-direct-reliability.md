@@ -16,11 +16,13 @@ uses a separate core-independent GET/form POST path only after an explicit click
 The core add-on panel's Quick Resolve buttons setting defaults on and is mirrored
 locally for core-independent execution. There is no userscript menu toggle.
 Normal links are not changed or intercepted; resolved destinations open through
-GM.openInTab without navigating or closing the original thread.
+GM.openInTab in the background while the original thread keeps focus.
 Resolve serializes attempts per tab, preserves signed source queries, validates the
-same-origin form action, waits 2.2 seconds, and follows only the known response
-wrapper's absolute HTTP(S) data-url. Verification or an unexpected response stops
-without automatic retries/fallback requests. Pagehide/disable abort pending work.
+same-origin form action, submits immediately, and follows only the known response
+wrapper's absolute HTTP(S) data-url. If F95 asks you to try Continue again or
+returns the waiting form without an error, Resolve waits for the declared delay
+and retries once using the returned form.
+Verification or an unexpected response stops Resolve. Pagehide/disable abort pending work.
 No managed tabs or origin identities are restored. Numeric `/dl/<id>/` pages optionally click
 the native Continue button once after a 250ms delay, waiting up to 10 seconds for
 readiness. Saved automation and skip preferences apply; no self-close or host-success
