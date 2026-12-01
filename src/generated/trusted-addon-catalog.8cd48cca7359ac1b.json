@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "identifier": "c26521ff4c20965160d6fd9ae60ae63fbb4fa5fbc34deb8fef7519f39d8dd513",
+  "identifier": "8cd48cca7359ac1bb03b6641a4e9c5bb3d2e64b36bddd31bf2d0ab7158263344",
   "catalog": [
     {
       "id": "example-addon",
@@ -129,7 +129,7 @@
       "id": "masked-direct-addon",
       "name": "F95UE Masked + Direct Download Add-on",
       "description": "Standalone download automation for supported hosts with F95UE settings integration.",
-      "version": "1.5.2",
+      "version": "1.5.3",
       "pageScopes": [
         "f95zone"
       ],

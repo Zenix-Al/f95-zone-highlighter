@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.5.3 - Quick Resolve retries and background tabs
+
+- Try Continue immediately. When F95 asks for another attempt or returns the waiting form, honor its declared delay and retry once with the fresh form.
+- Open resolved destinations in a background tab so the F95 thread keeps focus.
+
 ## v1.5.2 - Datanodes free-download update
 
 - Target Datanodes' free-download button instead of the premium lane, and wait five seconds after clicking before download feedback or optional self-close.
